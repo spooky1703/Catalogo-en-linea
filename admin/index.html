@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Farmacia Digital</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Barra lateral -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <h1>Farmacia Digital</h1>
+            </div>
+            <p>Panel de Administración</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="#" class="active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="medicamentos">
+                        <i class="fas fa-pills"></i>
+                        <span>Medicamentos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="pedidos">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Pedidos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="usuarios">
+                        <i class="fas fa-users"></i>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="configuracion">
+                        <i class="fas fa-cog"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>v1.0.0</p>
+        </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="admin-main">
+        <!-- Barra superior -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button id="sidebarToggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="adminUsername"></span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Secciones de contenido -->
+        <div class="admin-content">
+            <!-- Dashboard -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon bg-blue">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Medicamentos</h3>
+                            <p id="totalMedicamentos">0</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon bg-green">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Pedidos Hoy</h3>
+                            <p id="totalPedidosHoy">0</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon bg-orange">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Usuarios</h3>
+                            <p id="totalUsuarios">0</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon bg-red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Stock Bajo</h3>
+                            <p id="totalStockBajo">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <!-- Aquí podrían ir gráficos (opcional) -->
+                </div>
+            </section>
+
+            <!-- Medicamentos -->
+            <section id="medicamentosSection" class="content-section">
+                <div class="section-header">
+                    <h3>Gestión de Medicamentos</h3>
+                    <button id="addMedicamentoBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Nuevo Medicamento
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="medicamentosTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Otras secciones (pedidos, usuarios, configuración) -->
+            <section id="pedidosSection" class="content-section">
+                <h3>Pedidos</h3>
+                <p>En construcción...</p>
+            </section>
+
+            <section id="usuariosSection" class="content-section">
+                <h3>Usuarios</h3>
+                <p>En construcción...</p>
+            </section>
+
+            <section id="configuracionSection" class="content-section">
+                <h3>Configuración</h3>
+                <p>En construcción...</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para agregar/editar medicamento -->
+    <div id="medicamentoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalMedicamentoTitle">Agregar Nuevo Medicamento</h4>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="medicamentoForm">
+                    <input type="hidden" id="medicamentoId">
+                    <div class="form-group">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="precio">Precio (MXN) *</label>
+                        <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock">Stock *</label>
+                        <input type="number" id="stock" name="stock" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelMedicamentoBtn">Cancelar</button>
+                        <button type="submit" class="btn-save" id="saveMedicamentoBtn">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
