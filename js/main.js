@@ -1,6 +1,5 @@
-/**
- * JavaScript principal para el catálogo de farmacia
- * Maneja la búsqueda, visualización y interacciones del cliente
+/*
+ búsqueda, visualización y interacciones del cliente
  */
 
 class FarmaciaCatalogo {

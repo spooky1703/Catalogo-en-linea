@@ -1,7 +1,3 @@
-/**
- * JavaScript para el panel de administración
- * Maneja la lógica del CRUD de medicamentos
- */
 
 class AdminPanel {
     constructor() {
